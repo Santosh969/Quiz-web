@@ -1,0 +1,103 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Quiz App</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" >
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Smart Quiz App</h1>
+      <div class="muted">Practice random questions fetched from Open Trivia DB. Customize before starting.</div>
+
+      <div class="controls">
+        <div>
+          <label>Category</label>
+          <select id="category">
+            <option value="any">Any Category</option>
+          </select>
+        </div>
+        <div>
+          <label>Difficulty</label>
+          <select id="difficulty">
+            <option value="any">Any</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div>
+          <label>Questions</label>
+          <input id="amount" type="number" min="1" max="50" value="10">
+        </div>
+        <div>
+          <label>Per-question Timer (seconds)</label>
+          <input id="timer" type="number" min="0" max="120" value="15">
+          <div class="small">Set 0 to disable timer</div>
+        </div>
+      </div>
+
+      <div class="start-row">
+        <div style="display:flex;gap:10px;align-items:center">
+
+          
+          <div style="margin-top:12px">
+            <label><strong>Your Name:</strong></label>
+            <input id="playerName" type="text" placeholder="Enter your name" 
+            style="width:100%;padding:8px;border:1px solid #d1d5db;border-radius:6px;margin-top:4px">
+        </div>
+
+
+          <button id="startBtn" class="btn">Start Quiz</button>
+          <button id="shuffleBtn" class="btn ghost">Shuffle Questions</button>
+          <label class="small" style="margin-left:8px"><input type="checkbox" id="saveScore"> Save score to leaderboard</label>
+        </div>
+        <div class="small">Questions are loaded live from <strong>Open Trivia DB</strong></div>
+      </div>
+
+      <div id="quiz" class="quiz-area" style="display:none">
+        <div class="card" style="padding:16px;margin-top:12px">
+          <div class="question" id="questionText">Question text</div>
+          <div class="options" id="options"></div>
+          <div class="footer">
+            <div class="timer" id="timerText">Time: --</div>
+            <div class="score">Score: <span id="scoreVal">0</span> / <span id="totalVal">0</span></div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+            <button id="prevBtn" class="btn ghost">Prev</button>
+            <button id="nextBtn" class="btn">Next</button>
+          </div>
+          <div id="explain" class="small" style="margin-top:8px;color:#374151"></div>
+        </div>
+      </div>
+
+      <div id="end" style="display:none" class="result card">
+        <div><strong>Quiz Completed</strong></div>
+        <div style="margin-top:8px">Your Score: <span id="finalScore"></span> / <span id="finalTotal"></span></div>
+        <div style="margin-top:8px">Percentage: <span id="percent"></span>%</div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button id="retry" class="btn">Play Again</button>
+          <button id="saveBtn" class="btn ghost">Save Score</button>
+        </div>
+      </div>
+
+      <div class="leaderboard card" style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>Leaderboard</strong>
+          <button id="clearLb" class="btn ghost">Clear</button>
+        </div>
+        <table id="lbTable"><thead><tr><th>Name</th><th>Score</th><th>Date</th></tr></thead><tbody></tbody></table>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  
+</body>
+</html>
