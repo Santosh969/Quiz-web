@@ -1,3 +1,5 @@
+const bcrypt = require('bcrypt');
+
 // server.js
 const express = require('express');
 const path = require('path');
@@ -6,6 +8,8 @@ const app = express();
 
 // Middleware to parse JSON bodies
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 
 // Static files
 app.use(express.static(path.join(__dirname, 'public')));
@@ -83,8 +87,54 @@ app.get('/api/results', (req, res) => {
   });
 });
 
+//signup api
+app.post('/api/signup', async (req, res) => {
+  const { name, email, password } = req.body;
+
+  if (!name || !email || !password)
+    return res.json({ success: false, message: "All fields required" });
+
+  const hashed = await bcrypt.hash(password, 10);
+
+  const sql = `INSERT INTO users (name, email, password) VALUES (?, ?, ?)`;
+  db.run(sql, [name, email, hashed], function (err) {
+    if (err) {
+      if (err.message.includes("UNIQUE"))
+        return res.json({ success: false, message: "Email already exists" });
+      return res.json({ success: false, message: "Signup failed" });
+    }
+    res.json({ success: true });
+  });
+});
+
+//login api
+app.post('/api/login', (req, res) => {
+  const { email, password } = req.body;
+
+  const sql = `SELECT * FROM users WHERE email = ?`;
+  db.get(sql, [email], async (err, user) => {
+    if (err || !user)
+      return res.json({ success: false, message: "Invalid email or password" });
+
+    const match = await bcrypt.compare(password, user.password);
+    if (!match)
+      return res.json({ success: false, message: "Invalid email or password" });
+
+    res.json({
+      success: true,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email
+      }
+    });
+  });
+});
+
+
 // Port
 const PORT = 3000;
 
 // Start server
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+

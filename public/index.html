@@ -10,10 +10,26 @@
   <link rel="stylesheet" href="styles.css" >
 </head>
 <body>
+  <script>
+  const user = JSON.parse(localStorage.getItem("user"));
+  if (!user) {
+    alert("Please login first");
+    location.href = "login.html";
+  }
+</script>
+
   <div class="container">
     <div class="card">
       <h1>Smart Quiz App</h1>
       <div class="muted">Practice random questions fetched from Open Trivia DB. Customize before starting.</div>
+      <button class="btn ghost" onclick="logout()">Logout</button>
+
+<script>
+function logout(){
+  localStorage.removeItem("user");
+  location.href = "login.html";
+}
+</script>
 
       <div class="controls">
         <div>

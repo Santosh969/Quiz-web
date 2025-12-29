@@ -1,0 +1,98 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+</head>
+<body>
+
+<div class="card">
+  <h2>Signup</h2>
+
+  <input id="name" placeholder="Name">
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="signup()">Signup</button>
+</div>
+
+<script>
+function signup(){
+  const nameVal = document.getElementById("name").value.trim();
+  const emailVal = document.getElementById("email").value.trim();
+  const passwordVal = document.getElementById("password").value.trim();
+
+  fetch('/api/signup',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      name: nameVal,
+      email: emailVal,
+      password: passwordVal
+    })
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    if(d.success){
+      alert("Signup success");
+      location.href="login.html";
+    }else{
+      alert(d.message);
+    }
+  });
+}
+</script>
+
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signup</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<div class="auth-card">
+  <h2>Signup</h2>
+
+  <input id="name" placeholder="Name">
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="signup()">Signup</button>
+
+  <p>Already have an account? <a href="login.html">Login</a></p>
+</div>
+
+<script>
+function signup(){
+  const nameVal = document.getElementById("name").value.trim();
+  const emailVal = document.getElementById("email").value.trim();
+  const passwordVal = document.getElementById("password").value.trim();
+
+  fetch('/api/signup',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      name: nameVal,
+      email: emailVal,
+      password: passwordVal
+    })
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    if(d.success){
+      alert("Signup success");
+      location.href="login.html";
+    }else{
+      alert(d.message);
+    }
+  });
+}
+</script>
+
+
+</body>
+</html>
